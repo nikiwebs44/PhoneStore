@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Estates | Premium Real Estate Services</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #2a5c8b;
+            --primary-dark: #1a3d5f;
+            --secondary: #e9b741;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #fff;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+        
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: var(--dark);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #d6a22a;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 3px;
+            background-color: var(--secondary);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 0;
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-menu li {
+            margin-left: 2rem;
+        }
+        
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        
+        .nav-menu a:hover {
+            color: var(--primary);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(42, 92, 139, 0.85), rgba(42, 92, 139, 0.9)), url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1473&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 180px 0 100px;
+            text-align: center;
+        }
+        
+        .hero h2 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        
+        .search-box {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            max-width: 800px;
+            margin: 30px auto 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .search-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .form-control {
+            padding: 12px;
+            border: 1px solid var(--light-gray);
+            border-radius: 4px;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        /* Featured Properties */
+        .featured-properties {
+            padding: 80px 0;
+            background-color: var(--light);
+        }
+        
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .property-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: var(--transition);
+        }
+        
+        .property-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .property-img {
+            height: 220px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .property-info {
+            padding: 20px;
+        }
+        
+        .property-price {
+            color: var(--primary);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .property-address {
+            color: var(--gray);
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+        
+        .property-features {
+            display: flex;
+            justify-content: space-between;
+            list-style: none;
+            border-top: 1px solid var(--light-gray);
+            padding-top: 15px;
+            margin-top: 15px;
+        }
+        
+        .property-features li {
+            text-align: center;
+        }
+        
+        .feature-value {
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .feature-label {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+        
+        /* View More Properties Button */
+        .view-more-container {
+            text-align: center;
+            margin-top: 50px;
+        }
+        
+        /* Property Details Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            z-index: 2000;
+            overflow-y: auto;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 50px auto;
+            width: 90%;
+            max-width: 1000px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            animation: slideUp 0.4s ease;
+        }
+        
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .modal-header {
+            padding: 20px 30px;
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h3 {
+            margin-bottom: 0;
+            color: white;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            line-height: 1;
+            transition: var(--transition);
+        }
+        
+        .close-modal:hover {
+            color: var(--secondary);
+            transform: rotate(90deg);
+        }
+        
+        .modal-body {
+            padding: 30px;
+        }
+        
+        .property-gallery {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .main-image {
+            grid-row: span 2;
+            height: 400px;
+            width: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        
+        .thumbnail {
+            height: 195px;
+            width: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .thumbnail:hover {
+            opacity: 0.8;
+        }
+        
+        .modal-details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .detail-item {
+            padding: 15px;
+            background-color: var(--light);
+            border-radius: 8px;
+        }
+        
+        .detail-item h4 {
+            color: var(--primary);
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+        
+        .detail-item p {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .property-description {
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+        
+        .amenities-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .amenity-tag {
+            background-color: var(--light);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .modal-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--light-gray);
+            margin-top: 30px;
+        }
+        
+        /* Agents Section */
+        .agents {
+            padding: 80px 0;
+        }
+        
+        .agents-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .agent-card {
+            text-align: center;
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+        
+        .agent-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .agent-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 20px;
+            border: 5px solid var(--light-gray);
+        }
+        
+        .agent-name {
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .agent-title {
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        /* Contact Section */
+        .contact {
+            padding: 80px 0;
+            background-color: var(--light);
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+        }
+        
+        .contact-info h3 {
+            color: var(--primary);
+        }
+        
+        .contact-details {
+            margin-top: 30px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary-dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-logo h3 {
+            color: white;
+            margin-bottom: 15px;
+        }
+        
+        .footer-links h4, .footer-newsletter h4 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+        
+        .newsletter-form {
+            display: flex;
+            margin-top: 15px;
+        }
+        
+        .newsletter-form input {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+        }
+        
+        .newsletter-form button {
+            background-color: var(--secondary);
+            color: var(--dark);
+            border: none;
+            padding: 0 20px;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero h2 {
+                font-size: 2.8rem;
+            }
+            
+            .section-header h2 {
+                font-size: 2.2rem;
+            }
+            
+            .property-gallery {
+                grid-template-columns: 1fr;
+            }
+            
+            .main-image {
+                height: 300px;
+                grid-row: auto;
+            }
+            
+            .thumbnail {
+                height: 100px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                flex-direction: column;
+                background-color: white;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+                padding: 20px 0;
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+            
+            .nav-menu li {
+                margin: 15px 0;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .modal-content {
+                width: 95%;
+                margin: 20px auto;
+            }
+            
+            .modal-footer {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero {
+                padding: 150px 0 80px;
+            }
+            
+            .search-form {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-header h2 {
+                font-size: 1.8rem;
+            }
+            
+            .modal-header {
+                padding: 15px;
+            }
+            
+            .modal-body {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <h1>Elite<span>Estates</span></h1>
+            </div>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#properties">Properties</a></li>
+                <li><a href="#agents">Agents</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#" class="btn">Sign In</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>Find Your Dream Home</h2>
+            <p>Discover premium properties in the most desirable locations. With over 20 years of experience, we help you find the perfect home or investment property.</p>
+            <a href="#properties" class="btn">Browse Properties</a>
+            
+            <div class="search-box">
+                <h3>Search Properties</h3>
+                <form class="search-form">
+                    <div class="form-group">
+                        <label for="location">Location</label>
+                        <select id="location" class="form-control">
+                            <option value="">Any Location</option>
+                            <option value="downtown">Downtown</option>
+                            <option value="suburbs">Suburbs</option>
+                            <option value="waterfront">Waterfront</option>
+                            <option value="countryside">Countryside</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="type">Property Type</label>
+                        <select id="type" class="form-control">
+                            <option value="">Any Type</option>
+                            <option value="house">House</option>
+                            <option value="apartment">Apartment</option>
+                            <option value="condo">Condo</option>
+                            <option value="villa">Villa</option>
+                            <option value="townhouse">Townhouse</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="price">Max Price</label>
+                        <select id="price" class="form-control">
+                            <option value="">Any Price</option>
+                            <option value="500000">$500,000</option>
+                            <option value="1000000">$1,000,000</option>
+                            <option value="2000000">$2,000,000</option>
+                            <option value="5000000">$5,000,000+</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="bedrooms">Bedrooms</label>
+                        <select id="bedrooms" class="form-control">
+                            <option value="">Any</option>
+                            <option value="1">1+</option>
+                            <option value="2">2+</option>
+                            <option value="3">3+</option>
+                            <option value="4">4+</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-secondary">Search</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Properties -->
+    <section class="featured-properties" id="properties">
+        <div class="container">
+            <div class="section-header">
+                <h2>Featured Properties</h2>
+                <p>Explore our handpicked selection of premium properties</p>
+            </div>
+            
+            <div class="properties-grid">
+                <!-- Property 1 -->
+                <div class="property-card">
+                    <img src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1365&q=80" alt="Modern Villa" class="property-img">
+                    <div class="property-info">
+                        <div class="property-price">$1,250,000</div>
+                        <h3>Modern Villa with Ocean View</h3>
+                        <p class="property-address">123 Ocean Drive, Miami, FL</p>
+                        <p>A stunning modern villa with panoramic ocean views, featuring 5 bedrooms, 6 bathrooms, and spacious living areas.</p>
+                        <ul class="property-features">
+                            <li>
+                                <div class="feature-value">5</div>
+                                <div class="feature-label">Bedrooms</div>
+                            </li>
+                            <li>
+                                <div class="feature-value">6</div>
+                                <div class="feature-label">Bathrooms</div>
+                            </li>
+                            <li>
+                                <div class="feature-value">4,200</div>
+                                <div class="feature-label">Sq Ft</div>
+                            </li>
+                        </ul>
+                        <button class="btn view-details-btn" data-property="1" style="width: 100%;">View Details</button>
+                    </div>
+                </div>
+                
+                <!-- Property 2 -->
+                <div class="property-card">
+                    <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1471&q=80" alt="Downtown Penthouse" class="property-img">
+                    <div class="property-info">
+                        <div class="property-price">$3,500,000</div>
+                        <h3>Downtown Luxury Penthouse</h3>
+                        <p class="property-address">456 Skyline Blvd, New York, NY</p>
+                        <p>An exquisite penthouse in the heart of downtown, featuring floor-to-ceiling windows and premium finishes.</p>
+                        <ul class="property-features">
+                            <li>
+                                <div class="feature-value">4</div>
+                                <div class="feature-label">Bedrooms</div>
+                            </li>
+                            <li>
+                                <div class="feature-value">4.5</div>
+                                <div class="feature-label">Bathrooms</div>
+                            </li>
+                            <li>
+                                <div class="feature-value">3,800</div>
+                                <div class="feature-label">Sq Ft</div>
+                            </li>
+                        </ul>
+                        <button class="btn view-details-btn" data-property="2" style="width: 100%;">View Details</button>
+                    </div>
+                </div>
+                
+                <!-- Property 3 -->
+                <div class="property-card">
+                    <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Suburban Family Home" class="property-img">
+                    <div class="property-info">
+                        <div class="property-price">$850,000</div>
+                        <h3>Suburban Family Home</h3>
+                        <p class="property-address">789 Maple Street, Austin, TX</p>
+                        <p>A beautiful family home in a quiet suburban neighborhood, featuring a large backyard and updated kitchen.</p>
+                        <ul class="property-features">
+                            <li>
+                                <div class="feature-value">4</div>
+                                <div class="feature-label">Bedrooms</div>
+                            </li>
+                            <li>
+                                <div class="feature-value">3</div>
+                                <div class="feature-label">Bathrooms</div>
+                            </li>
+                            <li>
+                                <div class="feature-value">2,800</div>
+                                <div class="feature-label">Sq Ft</div>
+                            </li>
+                        </ul>
+                        <button class="btn view-details-btn" data-property="3" style="width: 100%;">View Details</button>
+                    </div>
+                </div>
+                
+                <!-- Property 4 - New -->
+                <div class="property-card">
+                    <img src="https://images.unsplash.com/photo-1513584684374-8bab748fbf90?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1468&q=80" alt="Mountain Retreat" class="property-img">
+                    <div class="property-info">
+                        <div class="property-price">$1,750,000</div>
+                        <h3>Mountain View Retreat</h3>
+                        <p class="property-address">101 Alpine Way, Aspen, CO</p>
+                        <p>A luxurious mountain retreat with stunning views, featuring a stone fireplace and hot tub overlooking the peaks.</p>
+                        <ul class="property-features">
+                            <li>
+                                <div class="feature-value">6</div>
+                                <div class="feature-label">Bedrooms</div>
+                            </li>
+                            <li>
+                                <div class="feature-value">5.5</div>
+                                <div class="feature-label">Bathrooms</div>
+                            </li>
+                            <li>
+                                <div class="feature-value">4,800</div>
+                                <div class="feature-label">Sq Ft</div>
+                            </li>
+                        </ul>
+                        <button class="btn view-details-btn" data-property="4" style="width: 100%;">View Details</button>
+                    </div>
+                </div>
+                
+                <!-- Property 5 - New -->
+                <div class="property-card">
+                    <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Waterfront Cottage" class="property-img">
+                    <div class="property-info">
+                        <div class="property-price">$950,000</div>
+                        <h3>Lakefront Cottage</h3>
+                        <p class="property-address">222 Lakeview Dr, Tahoe, CA</p>
+                        <p>Charming lakefront cottage with private dock, modern renovations, and panoramic water views from every room.</p>
+                        <ul class="property-features">
+                            <li>
+                                <div class="feature-value">3</div>
+                                <div class="feature-label">Bedrooms</div>
+                            </li>
+                            <li>
+                                <div class="feature-value">2</div>
+                                <div class="feature-label">Bathrooms</div>
+                            </li>
+                            <li>
+                                <div class="feature-value">1,850</div>
+                                <div class="feature-label">Sq Ft</div>
+                            </li>
+                        </ul>
+                        <button class="btn view-details-btn" data-property="5" style="width: 100%;">View Details</button>
+                    </div>
+                </div>
+                
+                <!-- Property 6 - New -->
+                <div class="property-card">
+                    <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Modern Condo" class="property-img">
+                    <div class="property-info">
+                        <div class="property-price">$650,000</div>
+                        <h3>Modern Urban Condo</h3>
+                        <p class="property-address">303 City Center, Chicago, IL</p>
+                        <p>Sleek modern condo in a prime downtown location with rooftop pool, gym, and concierge services included.</p>
+                        <ul class="property-features">
+                            <li>
+                                <div class="feature-value">2</div>
+                                <div class="feature-label">Bedrooms</div>
+                            </li>
+                            <li>
+                                <div class="feature-value">2</div>
+                                <div class="feature-label">Bathrooms</div>
+                            </li>
+                            <li>
+                                <div class="feature-value">1,450</div>
+                                <div class="feature-label">Sq Ft</div>
+                            </li>
+                        </ul>
+                        <button class="btn view-details-btn" data-property="6" style="width: 100%;">View Details</button>
+                    </div>
+                </div>
+                
+                <!-- Property 7 - New -->
+                <div class="property-card">
+                    <img src="" alt="Country Estate" class="property-img">
+                    <div class="property-info">
+                        <div class="property-price">$2,850,000</div>
+                        <h3>Country Estate</h3>
+                        <p class="property-address">444 Farm Road, Nashville, TN</p>
+                        <p>Magnificent country estate on 10 acres with horse stables, pool, guest house, and sprawling wrap-around porch.</p>
+                        <ul class="property-features">
+                            <li>
+                                <div class="feature-value">5</div>
+                                <div class="feature-label">Bedrooms</div>
+                            </li>
+                            <li>
+                                <div class="feature-value">4.5</div>
+                                <div class="feature-label">Bathrooms</div>
+                            </li>
+                            <li>
+                                <div class="feature-value">5,200</div>
+                                <div class="feature-label">Sq Ft</div>
+                            </li>
+                        </ul>
+                        <button class="btn view-details-btn" data-property="7" style="width: 100%;">View Details</button>
+                    </div>
+                </div>
+                
+                <!-- Property 8 - New -->
+                <div class="property-card">
+                    <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Beach House" class="property-img">
+                    <div class="property-info">
+                        <div class="property-price">$1,950,000</div>
+                        <h3>Beachfront Paradise</h3>
+                        <p class="property-address">555 Shoreline Ave, Malibu, CA</p>
+                        <p>Direct beachfront property with private access, panoramic ocean views, and elegant coastal design throughout.</p>
+                        <ul class="property-features">
+                            <li>
+                                <div class="feature-value">4</div>
+                                <div class="feature-label">Bedrooms</div>
+                            </li>
+                            <li>
+                                <div class="feature-value">3.5</div>
+                                <div class="feature-label">Bathrooms</div>
+                            </li>
+                            <li>
+                                <div class="feature-value">3,200</div>
+                                <div class="feature-label">Sq Ft</div>
+                            </li>
+                        </ul>
+                        <button class="btn view-details-btn" data-property="8" style="width: 100%;">View Details</button>
+                    </div>
+                </div>
+                
+                <!-- Property 9 - New -->
+                <div class="property-card">
+                    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1453&q=80" alt="Townhouse" class="property-img">
+                    <div class="property-info">
+                        <div class="property-price">$725,000</div>
+                        <h3>Historic Townhouse</h3>
+                        <p class="property-address">666 Heritage St, Boston, MA</p>
+                        <p>Beautifully restored historic townhouse in a prestigious neighborhood with modern amenities and original charm.</p>
+                        <ul class="property-features">
+                            <li>
+                                <div class="feature-value">3</div>
+                                <div class="feature-label">Bedrooms</div>
+                            </li>
+                            <li>
+                                <div class="feature-value">2.5</div>
+                                <div class="feature-label">Bathrooms</div>
+                            </li>
+                            <li>
+                                <div class="feature-value">2,100</div>
+                                <div class="feature-label">Sq Ft</div>
+                            </li>
+                        </ul>
+                        <button class="btn view-details-btn" data-property="9" style="width: 100%;">View Details</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="view-more-container">
+                <a href="#" class="btn btn-secondary">View All Properties</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Property Details Modal -->
+    <div id="propertyModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Property Details</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="property-gallery">
+                    <img id="mainImage" src="" alt="Property Main Image" class="main-image">
+                    <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Living Room" class="thumbnail">
+                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1558&q=80" alt="Kitchen" class="thumbnail">
+                    <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Bedroom" class="thumbnail">
+                    <img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1469&q=80" alt="Backyard" class="thumbnail">
+                </div>
+                
+                <div class="property-price" id="modalPrice" style="font-size: 2rem; margin-bottom: 20px;"></div>
+                
+                <div class="modal-details-grid">
+                    <div class="detail-item">
+                        <h4>Property Type</h4>
+                        <p id="detailType">Villa</p>
+                    </div>
+                    <div class="detail-item">
+                        <h4>Year Built</h4>
+                        <p id="detailYear">2020</p>
+                    </div>
+                    <div class="detail-item">
+                        <h4>Lot Size</h4>
+                        <p id="detailLot">0.5 acres</p>
+                    </div>
+                    <div class="detail-item">
+                        <h4>Garage</h4>
+                        <p id="detailGarage">3 cars</p>
+                    </div>
+                    <div class="detail-item">
+                        <h4>Bedrooms</h4>
+                        <p id="detailBedrooms">5</p>
+                    </div>
+                    <div class="detail-item">
+                        <h4>Bathrooms</h4>
+                        <p id="detailBathrooms">6</p>
+                    </div>
+                    <div class="detail-item">
+                        <h4>Square Feet</h4>
+                        <p id="detailSqft">4,200</p>
+                    </div>
+                    <div class="detail-item">
+                        <h4>Property Status</h4>
+                        <p id="detailStatus">For Sale</p>
+                    </div>
+                </div>
+                
+                <div class="property-description">
+                    <h3>Property Description</h3>
+                    <p id="modalDescription"></p>
+                </div>
+                
+                <div>
+                    <h3>Key Features</h3>
+                    <div class="amenities-list" id="amenitiesList">
+                        <!-- Amenities will be populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="modal-footer">
+                    <div>
+                        <h4>Listing Agent</h4>
+                        <p id="listingAgent">Sarah Johnson</p>
+                    </div>
+                    <div>
+                        <button class="btn btn-secondary" id="scheduleTour">Schedule a Tour</button>
+                        <button class="btn" id="contactAgent">Contact Agent</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Agents Section -->
+    <section class="agents" id="agents">
+        <div class="container">
+            <div class="section-header">
+                <h2>Meet Our Agents</h2>
+                <p>Our experienced agents are here to guide you through every step</p>
+            </div>
+            
+            <div class="agents-grid">
+                <!-- Agent 1 -->
+                <div class="agent-card">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" alt="Sarah Johnson" class="agent-img">
+                    <h3 class="agent-name">Sarah Johnson</h3>
+                    <p class="agent-title">Senior Real Estate Agent</p>
+                    <p>15+ years of experience specializing in luxury waterfront properties.</p>
+                    <div style="margin-top: 15px;">
+                        <a href="#" class="btn">Contact Sarah</a>
+                    </div>
+                </div>
+                
+                <!-- Agent 2 -->
+                <div class="agent-card">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" alt="Michael Chen" class="agent-img">
+                    <h3 class="agent-name">Michael Chen</h3>
+                    <p class="agent-title">Commercial Real Estate Expert</p>
+                    <p>Specializing in commercial properties and investment opportunities.</p>
+                    <div style="margin-top: 15px;">
+                        <a href="#" class="btn">Contact Michael</a>
+                    </div>
+                </div>
+                
+                <!-- Agent 3 -->
+                <div class="agent-card">
+                    <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1361&q=80" alt="Jessica Williams" class="agent-img">
+                    <h3 class="agent-name">Jessica Williams</h3>
+                    <p class="agent-title">Residential Property Specialist</p>
+                    <p>Expert in finding the perfect family homes in suburban communities.</p>
+                    <div style="margin-top: 15px;">
+                        <a href="#" class="btn">Contact Jessica</a>
+                    </div>
+                </div>
+                
+                <!-- Agent 4 - New -->
+                <div class="agent-card">
+                    <img src="https://images.unsplash.com/photo-1556157382-2eda2afc49d5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" alt="Robert Davis" class="agent-img">
+                    <h3 class="agent-name">Robert Davis</h3>
+                    <p class="agent-title">Luxury Properties Director</p>
+                    <p>Specializing in high-end luxury estates and investment properties.</p>
+                    <div style="margin-top: 15px;">
+                        <a href="#" class="btn">Contact Robert</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>Contact Us</h2>
+                <p>Get in touch with our team for personalized assistance</p>
+            </div>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Get In Touch</h3>
+                    <p>Our team is ready to help you find your dream property or answer any questions you may have about buying, selling, or investing in real estate.</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4>Visit Our Office</h4>
+                                <p>123 Real Estate Ave, Suite 500<br>New York, NY 10001</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4>Call Us</h4>
+                                <p>+1 (555) 123-4567</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4>Email Us</h4>
+                                <p>info@eliteestates.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>Send a Message</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" class="form-control">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Your Message</label>
+                            <textarea id="message" class="form-control" rows="5" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-logo">
+                    <h3>Elite<span>Estates</span></h3>
+                    <p>Providing exceptional real estate services for over 20 years. We're dedicated to helping you find the perfect property.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#properties">Properties</a></li>
+                        <li><a href="#agents">Agents</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#">Buy a Home</a></li>
+                        <li><a href="#">Sell a Home</a></li>
+                        <li><a href="#">Property Management</a></li>
+                        <li><a href="#">Real Estate Investment</a></li>
+                        <li><a href="#">Commercial Properties</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-newsletter">
+                    <h4>Stay Updated</h4>
+                    <p>Subscribe to our newsletter for the latest property listings and market insights.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email address" required>
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Elite Estates Real Estate. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Property data for the modal
+        const properties = {
+            1: {
+                title: "Modern Villa with Ocean View",
+                price: "$1,250,000",
+                address: "123 Ocean Drive, Miami, FL",
+                type: "Villa",
+                year: "2020",
+                lot: "0.5 acres",
+                garage: "3 cars",
+                bedrooms: "5",
+                bathrooms: "6",
+                sqft: "4,200",
+                status: "For Sale",
+                agent: "Sarah Johnson",
+                description: "This stunning modern villa offers breathtaking panoramic ocean views from every room. Recently built in 2020, the property features an open-concept floor plan with high ceilings and floor-to-ceiling windows that flood the space with natural light. The gourmet kitchen includes top-of-the-line stainless steel appliances, custom cabinetry, and a large center island perfect for entertaining. The master suite includes a private balcony, walk-in closet, and spa-like bathroom with heated floors. Outdoor amenities include an infinity pool, outdoor kitchen, and professionally landscaped gardens. Located in a secure gated community with 24/7 security.",
+                mainImage: "https://images.unsplash.com/photo-1518780664697-55e3ad937233?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1365&q=80",
+                amenities: ["Ocean View", "Swimming Pool", "Smart Home", "Wine Cellar", "Home Theater", "Gourmet Kitchen", "Walk-in Closets", "Solar Panels", "Gated Community", "Outdoor Kitchen"]
+            },
+            2: {
+                title: "Downtown Luxury Penthouse",
+                price: "$3,500,000",
+                address: "456 Skyline Blvd, New York, NY",
+                type: "Penthouse",
+                year: "2019",
+                lot: "N/A",
+                garage: "2 cars (valet)",
+                bedrooms: "4",
+                bathrooms: "4.5",
+                sqft: "3,800",
+                status: "For Sale",
+                agent: "Michael Chen",
+                description: "Experience urban luxury at its finest in this breathtaking penthouse located in the heart of downtown. This exclusive residence occupies the entire top floor of the prestigious Skyline Tower, offering 360-degree views of the city skyline. The interior features imported marble floors, custom millwork, and smart home technology throughout. The chef's kitchen is equipped with professional-grade appliances, while the master suite boasts a private terrace, custom walk-in closet, and a marble bathroom with radiant heat. The property includes access to a private rooftop terrace with an outdoor kitchen, fire pit, and lounge area. Building amenities include a 24/7 concierge, fitness center, spa, and private dining room.",
+                mainImage: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1471&q=80",
+                amenities: ["City Views", "Private Terrace", "Concierge", "Fitness Center", "Smart Home", "Marble Floors", "Wine Cooler", "Walk-in Closet", "Rooftop Access", "Valet Parking"]
+            },
+            3: {
+                title: "Suburban Family Home",
+                price: "$850,000",
+                address: "789 Maple Street, Austin, TX",
+                type: "Single Family Home",
+                year: "2015",
+                lot: "0.75 acres",
+                garage: "3 cars",
+                bedrooms: "4",
+                bathrooms: "3",
+                sqft: "2,800",
+                status: "For Sale",
+                agent: "Jessica Williams",
+                description: "This beautiful family home is located in one of Austin's most sought-after suburban neighborhoods, known for its excellent schools and community amenities. The property features a classic design with modern updates including a recently renovated kitchen with quartz countertops and stainless steel appliances. The open floor plan is perfect for family living and entertaining, with a formal dining room, cozy family room with fireplace, and a sun-filled breakfast nook. The spacious backyard includes a covered patio, mature trees, and plenty of space for a pool or playset. Additional features include a three-car garage, new HVAC system (2021), and solar panels that significantly reduce energy costs. Located within walking distance to parks, trails, and top-rated schools.",
+                mainImage: "https://images.unsplash.com/photo-1570129477492-45c003edd2be?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80",
+                amenities: ["Large Backyard", "Updated Kitchen", "Solar Panels", "Fireplace", "Covered Patio", "Three-Car Garage", "Quartz Countertops", "Walk-in Pantry", "Laundry Room", "Excellent Schools"]
+            },
+            4: {
+                title: "Mountain View Retreat",
+                price: "$1,750,000",
+                address: "101 Alpine Way, Aspen, CO",
+                type: "Mountain Home",
+                year: "2018",
+                lot: "2.5 acres",
+                garage: "4 cars",
+                bedrooms: "6",
+                bathrooms: "5.5",
+                sqft: "4,800",
+                status: "For Sale",
+                agent: "Robert Davis",
+                description: "Nestled in the heart of the Rocky Mountains, this magnificent retreat offers unparalleled views and luxurious alpine living. The property features a grand stone fireplace in the great room, floor-to-ceiling windows showcasing the mountain vistas, and a gourmet kitchen with professional appliances. The master suite includes a private balcony, steam shower, and custom cedar closet. Outdoor amenities include a heated hot tub, fire pit area, and direct access to hiking trails. The lower level features a game room, home theater, and wine cellar. Perfect for both year-round living and vacation getaways, this property also includes a separate guest cabin and heated driveway.",
+                mainImage: "https://images.unsplash.com/photo-1513584684374-8bab748fbf90?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1468&q=80",
+                amenities: ["Mountain Views", "Hot Tub", "Stone Fireplace", "Game Room", "Home Theater", "Wine Cellar", "Guest Cabin", "Heated Driveway", "Hiking Trails", "Vaulted Ceilings"]
+            },
+            5: {
+                title: "Lakefront Cottage",
+                price: "$950,000",
+                address: "222 Lakeview Dr, Tahoe, CA",
+                type: "Cottage",
+                year: "2012",
+                lot: "0.3 acres",
+                garage: "2 cars",
+                bedrooms: "3",
+                bathrooms: "2",
+                sqft: "1,850",
+                status: "For Sale",
+                agent: "Sarah Johnson",
+                description: "Charming lakefront cottage with private dock and panoramic water views from every room. Recently renovated with high-end finishes while preserving its classic cottage character. The open living area features a stone fireplace and large windows overlooking the lake. The updated kitchen includes custom cabinetry, granite countertops, and stainless steel appliances. The property includes 75 feet of private lake frontage with a sandy beach area and deep-water dock suitable for boats. Perfect as a year-round residence or vacation home, this property offers easy access to water sports, hiking trails, and nearby ski resorts. The wrap-around deck is ideal for outdoor entertaining and sunset viewing.",
+                mainImage: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80",
+                amenities: ["Lakefront", "Private Dock", "Sandy Beach", "Stone Fireplace", "Wrap-around Deck", "Updated Kitchen", "Water Views", "Boating Access", "Hiking Trails", "Ski Resort Access"]
+            },
+            6: {
+                title: "Modern Urban Condo",
+                price: "$650,000",
+                address: "303 City Center, Chicago, IL",
+                type: "Condo",
+                year: "2021",
+                lot: "N/A",
+                garage: "1 car",
+                bedrooms: "2",
+                bathrooms: "2",
+                sqft: "1,450",
+                status: "For Sale",
+                agent: "Michael Chen",
+                description: "Sleek modern condo in a prime downtown location with luxury building amenities. This corner unit features floor-to-ceiling windows with panoramic city views, premium wide-plank flooring, and an open-concept layout. The chef's kitchen includes quartz countertops, custom cabinetry, and high-end stainless steel appliances. The master suite features a walk-in closet and spa-like bathroom with heated floors. Building amenities include a rooftop pool with cabanas, state-of-the-art fitness center, resident lounge, 24/7 concierge, and private parking. Located within walking distance to fine dining, shopping, theaters, and public transportation. Perfect for urban professionals seeking a low-maintenance luxury lifestyle.",
+                mainImage: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80",
+                amenities: ["City Views", "Rooftop Pool", "Fitness Center", "Concierge", "Heated Floors", "Quartz Countertops", "Walk-in Closet", "Resident Lounge", "Private Parking", "Pet Friendly"]
+            },
+            7: {
+                title: "Country Estate",
+                price: "$2,850,000",
+                address: "444 Farm Road, Nashville, TN",
+                type: "Estate",
+                year: "2005",
+                lot: "10 acres",
+                garage: "6 cars",
+                bedrooms: "5",
+                bathrooms: "4.5",
+                sqft: "5,200",
+                status: "For Sale",
+                agent: "Robert Davis",
+                description: "Magnificent country estate on 10 acres of rolling hills with horse stables, pool, guest house, and sprawling wrap-around porch. The main residence features a grand foyer, formal living and dining rooms, library, and a chef's kitchen with premium appliances. The master suite includes a sitting area, fireplace, and luxurious bathroom. Outdoor amenities include an in-ground pool with cabana, tennis court, barn with 4 stalls, and picturesque pond. The property also includes a fully equipped 2-bedroom guest house. Perfect for equestrian enthusiasts or those seeking privacy and space, this estate offers both luxury living and recreational opportunities while being just 30 minutes from downtown.",
+                mainImage: "https://images.unsplash.com/photo-1600585154340-043788447eb1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80",
+                amenities: ["Horse Stables", "Swimming Pool", "Guest House", "Tennis Court", "Wrap-around Porch", "Pond", "Barn", "Library", "Formal Gardens", "Gated Entrance"]
+            },
+            8: {
+                title: "Beachfront Paradise",
+                price: "$1,950,000",
+                address: "555 Shoreline Ave, Malibu, CA",
+                type: "Beach House",
+                year: "2017",
+                lot: "0.4 acres",
+                garage: "2 cars",
+                bedrooms: "4",
+                bathrooms: "3.5",
+                sqft: "3,200",
+                status: "For Sale",
+                agent: "Sarah Johnson",
+                description: "Direct beachfront property with private access, panoramic ocean views, and elegant coastal design throughout. This contemporary beach house features an open floor plan with walls of glass that open to expansive decks overlooking the Pacific Ocean. The gourmet kitchen includes custom cabinetry, professional-grade appliances, and a large center island. The master suite offers private deck access, walk-in closet, and a spa-like bathroom with soaking tub. Outdoor living spaces include multiple decks, an outdoor shower, and steps leading directly to the sandy beach. Designed for indoor-outdoor living with high-end finishes and energy-efficient features. Perfect for both entertaining and peaceful retreats with the sound of waves as your backdrop.",
+                mainImage: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80",
+                amenities: ["Beachfront", "Ocean Views", "Private Beach Access", "Multiple Decks", "Outdoor Shower", "Gourmet Kitchen", "Soaking Tub", "Energy Efficient", "Open Floor Plan", "High Ceilings"]
+            },
+            9: {
+                title: "Historic Townhouse",
+                price: "$725,000",
+                address: "666 Heritage St, Boston, MA",
+                type: "Townhouse",
+                year: "1890",
+                lot: "0.1 acres",
+                garage: "1 car",
+                bedrooms: "3",
+                bathrooms: "2.5",
+                sqft: "2,100",
+                status: "For Sale",
+                agent: "Jessica Williams",
+                description: "Beautifully restored historic townhouse in a prestigious neighborhood with modern amenities and original charm. This three-story home features original hardwood floors, crown molding, and fireplaces with mantels. The kitchen has been completely updated with custom cabinetry, marble countertops, and high-end appliances while preserving the historic character. The property includes a private garden patio, finished basement with home office, and updated mechanical systems. Located in a historic district with tree-lined streets, this home offers both character and modern convenience. Walking distance to parks, restaurants, shops, and public transportation. A perfect blend of historic charm and contemporary living.",
+                mainImage: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1453&q=80",
+                amenities: ["Historic Charm", "Original Hardwood", "Crown Molding", "Fireplaces", "Private Garden", "Marble Countertops", "Finished Basement", "Home Office", "Updated Systems", "Walkable Location"]
+            }
+        };
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navMenu.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // Modal functionality
+        const modal = document.getElementById('propertyModal');
+        const closeModalBtn = document.querySelector('.close-modal');
+        const viewDetailsBtns = document.querySelectorAll('.view-details-btn');
+        
+        // Open modal when clicking View Details
+        viewDetailsBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const propertyId = btn.getAttribute('data-property');
+                openPropertyModal(propertyId);
+            });
+        });
+        
+        // Close modal when clicking X
+        closeModalBtn.addEventListener('click', () => {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+        
+        // Close modal when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // Close modal with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.style.display === 'block') {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // Function to open modal with property details
+        function openPropertyModal(propertyId) {
+            const property = properties[propertyId];
+            
+            // Update modal content
+            document.getElementById('modalTitle').textContent = property.title;
+            document.getElementById('modalPrice').textContent = property.price;
+            document.getElementById('modalDescription').textContent = property.description;
+            
+            // Update property details
+            document.getElementById('detailType').textContent = property.type;
+            document.getElementById('detailYear').textContent = property.year;
+            document.getElementById('detailLot').textContent = property.lot;
+            document.getElementById('detailGarage').textContent = property.garage;
+            document.getElementById('detailBedrooms').textContent = property.bedrooms;
+            document.getElementById('detailBathrooms').textContent = property.bathrooms;
+            document.getElementById('detailSqft').textContent = property.sqft;
+            document.getElementById('detailStatus').textContent = property.status;
+            document.getElementById('listingAgent').textContent = property.agent;
+            
+            // Update main image
+            document.getElementById('mainImage').src = property.mainImage;
+            document.getElementById('mainImage').alt = property.title;
+            
+            // Update amenities
+            const amenitiesList = document.getElementById('amenitiesList');
+            amenitiesList.innerHTML = '';
+            property.amenities.forEach(amenity => {
+                const amenityTag = document.createElement('span');
+                amenityTag.className = 'amenity-tag';
+                amenityTag.textContent = amenity;
+                amenitiesList.appendChild(amenityTag);
+            });
+            
+            // Show modal
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+            
+            // Add event listeners to modal buttons
+            document.getElementById('scheduleTour').onclick = () => {
+                alert(`Scheduling a tour for ${property.title} with ${property.agent}`);
+            };
+            
+            document.getElementById('contactAgent').onclick = () => {
+                alert(`Contacting ${property.agent} about ${property.title}`);
+            };
+            
+            // Add event listeners to thumbnail images
+            const thumbnails = document.querySelectorAll('.thumbnail');
+            thumbnails.forEach(thumbnail => {
+                thumbnail.addEventListener('click', () => {
+                    document.getElementById('mainImage').src = thumbnail.src;
+                });
+            });
+        }
+        
+        // Form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will contact you soon.');
+            this.reset();
+        });
+        
+        // Property search form submission
+        document.querySelector('.search-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Searching for properties with your criteria...');
+        });
+        
+        // Newsletter form submission
+        document.querySelector('.newsletter-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('input[type="email"]').value;
+            alert(`Thank you for subscribing with ${email}! You'll receive our newsletter soon.`);
+            this.reset();
+        });
+        
+        // View All Properties button
+        document.querySelector('.view-more-container .btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('Showing all 125 properties in our database. Loading complete property listings...');
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                if(this.getAttribute('href') === '#') return;
+                
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
